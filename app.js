@@ -2,15 +2,6 @@
 //
 // PASTE YOUR CONFIG OBJECT HERE
 //
-const firebaseConfig = {
-  apiKey: "AIzaSyDb63nUoSQCcSgkX9M0Uv_Bfi0Ws258-Wk",
-  authDomain: "match-calendar-1.firebaseapp.com",
-  projectId: "match-calendar-1",
-  storageBucket: "match-calendar-1.firebasestorage.app",
-  messagingSenderId: "885389103275",
-  appId: "1:885389103275:web:6bd90b53e0d67ff3a527ee",
-  measurementId: "G-3ZHWHVJF3B"
-};
 
 // Initialize Firebase
 firebase.initializeApp(firebaseConfig);

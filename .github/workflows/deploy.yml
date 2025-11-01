@@ -1,0 +1,47 @@
+# This is a GitHub Action to securely deploy your site to GitHub Pages.
+# It runs automatically every time you push to your 'main' branch.
+
+name: Deploy to GitHub Pages
+
+on:
+  # Runs on pushes to the "main" branch
+  push:
+    branches:
+      - main
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+# Allow this job to clone the repo and create a page deployment
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Create firebase-config.js from Secret
+        run: |
+          # This creates the secret firebase-config.js file on the build server.
+          # It reads the secret you created in your GitHub repository settings.
+          echo "const firebaseConfig = ${{ secrets.FIREBASE_CONFIG }};" > firebase-config.js
+          echo "File created. Contents:"
+          cat firebase-config.js # Log the file content (keys will be masked)
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v4
+      
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          # This bundles all your frontend files (including the generated config file)
+          # into an artifact for deployment.
+          path: .
+          
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
