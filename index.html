@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Match Calendar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Match Calendar Sync</h1>
+
+    <div class="container admin-section">
+        <button id="run-scraper-button" class="button">Run Scraper Manually</button>
+        <span id="scraper-status">Click to fetch the latest matches.</span>
+    </div>
+
+    <div class="container">
+        <!-- Section 1: Beşiktaş Football (Scraped from our DB) -->
+        <div class="team-section">
+            <h2>Beşiktaş Football (Süper Lig)</h2>
+            <p>These matches are fetched daily. Add them individually.</p>
+            <div id="football-matches" class="match-list">
+                <!-- Matches will be loaded here by app.js -->
+                <p>Loading football matches...</p>
+            </div>
+        </div>
+
+        <!-- Section 2: Beşiktaş Basketball (Fetched from our DB) -->
+        <div class="team-section">
+            <h2>Beşiktaş Basketball</h2>
+            <p>These matches are fetched daily. Add them individually.</p>
+            <div id="basketball-matches" class="match-list">
+                <!-- Matches will be loaded here by app.js -->
+                <p>Loading basketball matches...</p>
+            </div>
+        </div>
+
+        <!-- Section 3: Aurora CS2 (Fetched from our DB) -->
+        <div class="team-section">
+            <h2>Aurora CS2</h2>
+            <p>These matches are fetched daily. Add them individually.</p>
+            <div id="aurora-matches" class="match-list">
+                <!-- Matches will be loaded here by app.js -->
+                <p>Loading Aurora matches...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-functions-compat.js"></script>
+
+    <!-- Our App's JavaScript -->
+    <script src="app.js"></script>
+
+</body>
+</html>
+
